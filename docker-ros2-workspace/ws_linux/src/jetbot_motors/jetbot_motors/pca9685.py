@@ -62,9 +62,10 @@ def set_pwm_frequency(bus, freq):
     bus.write_byte_data(PCA9685_ADDRESS, PRESCALE, prescale)
 
     # Wake the chip, then pulse RESTART so the new prescaler takes effect.
-    bus.write_byte_data(PCA9685_ADDRESS, MODE1, old_mode)
+    awake_mode = old_mode & ~SLEEP
+    bus.write_byte_data(PCA9685_ADDRESS, MODE1, awake_mode)
     time.sleep(0.005)
-    bus.write_byte_data(PCA9685_ADDRESS, MODE1, old_mode | RESTART)
+    bus.write_byte_data(PCA9685_ADDRESS, MODE1, awake_mode | RESTART)
 
 
 def set_pwm(bus, channel, on, off):
