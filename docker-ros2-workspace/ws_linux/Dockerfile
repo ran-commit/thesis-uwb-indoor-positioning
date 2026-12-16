@@ -34,7 +34,6 @@ RUN pip install smbus2
 
 RUN echo "source /opt/ros/humble/setup.bash" >> /home/$USERNAME/.bashrc
 
-# RUN echo "if [ -f /home/ws/install/setup.bash ]; then source /home/ws/install/setup.bash; fi" >> /home/$USERNAME/.bashrc
 RUN echo "source /home/ws/install/setup.bash" >> /home/$USERNAME/.bashrc
 
 ENV SHELL /bin/bash
